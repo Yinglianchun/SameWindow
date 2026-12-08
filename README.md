@@ -322,3 +322,8 @@ versions. Third-party dependencies remain under their respective licenses.
 Social selectors and list/detail workflow are adapted from
 [blueberriely/ai-social-browser](https://github.com/blueberriely/ai-social-browser)
 at `44fc6b6`, under its separate [MIT notice](src/third-party/ai-social-browser.LICENSE).
+
+
+### Optional browser-free public X reading
+
+Enable `SAMEWINDOW_ENABLE_PUBLIC_X_READ=1` on the MCP host for `x_public_read`, an individual public post/thread reader that does not wake Chrome. See [public X reading](docs/public-x-reading.md) for limits, caveats and upstream credits.
