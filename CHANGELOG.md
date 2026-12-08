@@ -1,5 +1,9 @@
 # Changelog / 更新日志
 
+## Unreleased — Optional public X reading / 可选免浏览器阅读 X
+
+Add opt-in `x_public_read` on the MCP host for individual public X posts and best-effort threads/long-form text. No Chrome wake, login or automatic fallback. Existing feed/read tools stay unchanged. Bounded HTTPS transport, upstream MIT attribution and offline fixtures; see [public X reading](docs/public-x-reading.md).
+
 ## Unreleased — Optional quick tasks / 可选快速浏览任务
 
 Add opt-in `shared_browser_task` for bounded X search and exact-nickname profile/

@@ -371,3 +371,8 @@ SameWindow 不是为了证明 AI 可以独自完成多少工作。
 > 是把网页放到我们中间。
 
 —— 小雨 × Haven
+
+
+### 可选：免浏览器阅读公开 X 帖子
+
+在 MCP 服务端设置 `SAMEWINDOW_ENABLE_PUBLIC_X_READ=1` 后，可使用 `x_public_read` 读取单条公开帖子或尽力重建帖子串，无需唤醒 Chrome。原社交流工具保持不变。使用限制、部署与上游署名见 [public X reading](docs/public-x-reading.md)。

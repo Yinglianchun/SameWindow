@@ -44,11 +44,12 @@ REMOVED_TOOLS = {
 }
 
 
-async def list_tool_names(*, browse_together: bool, tasks: bool = False, compact: bool = False) -> set[str]:
+async def list_tool_names(*, browse_together: bool, tasks: bool = False, compact: bool = False, public_x: bool = False) -> set[str]:
     environment = dict(os.environ)
     environment["SAMEWINDOW_ENABLE_BROWSE_TOGETHER_MCP"] = "1" if browse_together else "0"
     environment["SAMEWINDOW_ENABLE_TASKS"] = "1" if tasks else "0"
     environment["SAMEWINDOW_COMPACT_TOOLS"] = "1" if compact else "0"
+    environment["SAMEWINDOW_ENABLE_PUBLIC_X_READ"] = "1" if public_x else "0"
     parameters = StdioServerParameters(
         command=sys.executable,
         args=[str(ROOT / "src" / "mcp_server.py"), "--transport", "stdio"],
@@ -92,6 +93,11 @@ async def main() -> None:
     assert compact_names == (CORE_TOOLS - hidden) | {"shared_browser_task"}, compact_names
     together_compact = await list_tool_names(browse_together=True, tasks=True, compact=True)
     assert together_compact == compact_names | OPTIONAL_BROWSE_TOGETHER_TOOLS, together_compact
+
+    public_x_names = await list_tool_names(browse_together=False, public_x=True)
+    assert public_x_names == CORE_TOOLS | {"x_public_read"}, public_x_names
+    compact_public = await list_tool_names(browse_together=True, tasks=True, compact=True, public_x=True)
+    assert compact_public == together_compact | {"x_public_read"}, compact_public
 
     print(
         f"MCP handshake passed with {len(default_names)} default tools "
